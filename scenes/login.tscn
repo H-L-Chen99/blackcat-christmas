@@ -1,0 +1,161 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/login.gd" id="1_login"]
+[ext_resource type="Script" path="res://scripts/parallax_backdrop.gd" id="2_bg"]
+
+[node name="Login" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_login")
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("2_bg")
+base_scroll_speed = 45.0
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleBox" type="VBoxContainer" parent="Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="Margin/VBox/Header/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.2, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_size = 28
+text = "🎄 黑貓貓的聖誕雪橇大冒險 🐱"
+
+[node name="SubLabel" type="Label" parent="Margin/VBox/Header/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.93, 1, 1)
+theme_override_font_size = 14
+text = "請點選你的號碼快速登入，裝扮雪橇並挑戰 30 秒吃金幣！"
+
+[node name="LeaderboardBtn" type="Button" parent="Margin/VBox/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(126, 42)
+text = "🏆 排行榜"
+
+[node name="VolumeBtn" type="Button" parent="Margin/VBox/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(96, 42)
+text = "🔊 音量"
+
+[node name="GridPanel" type="PanelContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AccountGrid" type="GridContainer" parent="Margin/VBox/GridPanel"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 4
+
+[node name="FooterPanel" type="PanelContainer" parent="Margin/VBox"]
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Margin/VBox/FooterPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PrevBtn" type="Button" parent="Margin/VBox/FooterPanel/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(115, 40)
+text = "◀ 上一頁"
+
+[node name="PageLabel" type="Label" parent="Margin/VBox/FooterPanel/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 0)
+horizontal_alignment = 1
+text = "第 1 / 1 頁"
+
+[node name="NextBtn" type="Button" parent="Margin/VBox/FooterPanel/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(115, 40)
+text = "下一頁 ▶"
+
+[node name="StatusLabel" type="Label" parent="Margin/VBox/FooterPanel/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 0.95)
+theme_override_font_size = 13
+horizontal_alignment = 1
+text = "離線本機模式"
+
+[node name="AddAccountBtn" type="Button" parent="Margin/VBox/FooterPanel/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(150, 42)
+text = "＋ 新增帳號"
+
+[node name="AddDialog" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -95.0
+offset_right = 210.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="AddDialog"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="AddDialog/VBox"]
+layout_mode = 2
+theme_override_font_size = 20
+horizontal_alignment = 1
+text = "新增快速登入帳號"
+
+[node name="Hint" type="Label" parent="AddDialog/VBox"]
+layout_mode = 2
+theme_override_font_size = 13
+horizontal_alignment = 1
+text = "可輸入暱稱，或留空自動以編號命名（初始送 10,000 金幣）"
+
+[node name="NameInput" type="LineEdit" parent="AddDialog/VBox"]
+layout_mode = 2
+placeholder_text = "輸入暱稱（可留空）..."
+
+[node name="Btns" type="HBoxContainer" parent="AddDialog/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="CancelAddBtn" type="Button" parent="AddDialog/VBox/Btns"]
+layout_mode = 2
+custom_minimum_size = Vector2(110, 38)
+text = "取消"
+
+[node name="ConfirmAddBtn" type="Button" parent="AddDialog/VBox/Btns"]
+layout_mode = 2
+custom_minimum_size = Vector2(140, 38)
+text = "建立並登入"

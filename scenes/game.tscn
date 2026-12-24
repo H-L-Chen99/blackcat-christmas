@@ -1,0 +1,159 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/parallax_backdrop.gd" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/player_sleigh.tscn" id="3_sleigh"]
+[ext_resource type="PackedScene" path="res://scenes/mobile_controls.tscn" id="4_mobile"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("2_bg")
+base_scroll_speed = 240.0
+
+[node name="CollectiblesLayer" type="Node2D" parent="."]
+
+[node name="PlayerSleigh" parent="." instance=ExtResource("3_sleigh")]
+position = Vector2(220, 428)
+scale = Vector2(0.82, 0.82)
+
+[node name="EffectsLayer" type="Node2D" parent="."]
+
+[node name="MobileControls" parent="." instance=ExtResource("4_mobile")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopMargin" type="MarginContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+
+[node name="TopPanel" type="PanelContainer" parent="HUD/TopMargin"]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="HUD/TopMargin/TopPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayerLabel" type="Label" parent="HUD/TopMargin/TopPanel/HBox"]
+layout_mode = 2
+theme_override_font_size = 17
+text = "[00] 玩家 00"
+
+[node name="FeverLabel" type="Label" parent="HUD/TopMargin/TopPanel/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.96, 1, 1)
+theme_override_font_size = 15
+horizontal_alignment = 1
+text = "左搖桿/A D 左右移動 ｜ 右按鈕/空白鍵 跳躍(可二段跳)"
+
+[node name="ScoreLabel" type="Label" parent="HUD/TopMargin/TopPanel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_size = 21
+text = "💰 +0"
+
+[node name="TimerLabel" type="Label" parent="HUD/TopMargin/TopPanel/HBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(108, 0)
+theme_override_colors/font_color = Color(1, 0.72, 0.58, 1)
+theme_override_font_size = 21
+horizontal_alignment = 2
+text = "⏱ 30.0s"
+
+[node name="TouchToggleBtn" type="Button" parent="HUD/TopMargin/TopPanel/HBox"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_size = 13
+text = "📱 觸控"
+
+[node name="MuteBtn" type="Button" parent="HUD/TopMargin/TopPanel/HBox"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_size = 14
+text = "🔊"
+
+[node name="CenterBanner" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -50.0
+offset_right = 220.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.93, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.22, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_size = 54
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "3"
+
+[node name="ResultPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -135.0
+offset_right = 230.0
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ResultPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="ResultTitle" type="Label" parent="HUD/ResultPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.5, 1)
+theme_override_font_size = 28
+horizontal_alignment = 1
+text = "🎄 時間到！"
+
+[node name="ResultScore" type="Label" parent="HUD/ResultPanel/VBox"]
+layout_mode = 2
+theme_override_font_size = 24
+horizontal_alignment = 1
+text = "本局獲得：💰 0 金幣"
+
+[node name="ResultSub" type="Label" parent="HUD/ResultPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.95, 1, 1)
+theme_override_font_size = 16
+horizontal_alignment = 1
+text = "金幣已存入錢包！"
+
+[node name="Btns" type="HBoxContainer" parent="HUD/ResultPanel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="RetryBtn" type="Button" parent="HUD/ResultPanel/VBox/Btns"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 44)
+text = "再玩一次"
+
+[node name="ShopBtn" type="Button" parent="HUD/ResultPanel/VBox/Btns"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 44)
+text = "回換裝商店"
+
+[node name="RankBtn" type="Button" parent="HUD/ResultPanel/VBox/Btns"]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 44)
+text = "🏆 看排行榜"

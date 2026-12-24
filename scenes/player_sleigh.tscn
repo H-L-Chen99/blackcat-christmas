@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/player_sleigh.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sleighs/sleigh_red.png" id="2_sleigh_back"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cat_base.png" id="3_cat"]
+[ext_resource type="Texture2D" path="res://assets/sleighs/sleigh_red_front.png" id="4_sleigh_front"]
+
+[node name="PlayerSleigh" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="UnderglowSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, 48)
+
+[node name="RearDecoSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-82, -48)
+
+[node name="SleighBackSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_sleigh_back")
+
+[node name="CatSprite" type="Sprite2D" parent="."]
+position = Vector2(8, -32)
+texture = ExtResource("3_cat")
+
+[node name="SleighFrontSprite" type="Sprite2D" parent="."]
+texture = ExtResource("4_sleigh_front")
+
+[node name="NeckSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -10)
+
+[node name="HatSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(8, -78)
+
+[node name="FrontDecoSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(54, 4)
+
+[node name="CompanionSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-92, -88)

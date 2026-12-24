@@ -1,0 +1,82 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/leaderboard.gd" id="1_lb"]
+[ext_resource type="Script" path="res://scripts/parallax_backdrop.gd" id="2_bg"]
+
+[node name="Leaderboard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lb")
+
+[node name="Backdrop" type="Node2D" parent="."]
+script = ExtResource("2_bg")
+base_scroll_speed = 40.0
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.91, 0.52, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.2, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_size = 28
+text = "🏆 聖誕黑貓吃金幣排行榜"
+
+[node name="RefreshBtn" type="Button" parent="Margin/VBox/Header"]
+layout_mode = 2
+text = "🔄 刷新雲端排行"
+
+[node name="ListPanel" type="PanelContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/VBox/ListPanel"]
+layout_mode = 2
+
+[node name="RankList" type="VBoxContainer" parent="Margin/VBox/ListPanel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Footer" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="PlayAgainBtn" type="Button" parent="Margin/VBox/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 44)
+text = "🎄 再玩 30 秒"
+
+[node name="DressUpBtn" type="Button" parent="Margin/VBox/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 44)
+text = "✨ 回換裝商店"
+
+[node name="LoginBtn" type="Button" parent="Margin/VBox/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 44)
+text = "👥 切換帳號"

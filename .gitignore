@@ -1,0 +1,11 @@
+# Godot 4 編輯器快取（不上傳 GitHub，避免體積暴增）
+.godot/
+*.translation
+
+# 系統與暫存檔
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# 注意：docs/ 是 GitHub Pages 網頁版匯出目錄，刻意保留在版本控制內！
